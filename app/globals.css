@@ -397,6 +397,38 @@ body {
   box-shadow: 0 32px 80px rgba(30, 45, 60, 0.16);
 }
 
+.project-card--linked {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.project-card__title--split {
+  display: block;
+  overflow: visible;
+}
+
+.project-card__title-main {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.875rem;
+  letter-spacing: -0.015em;
+}
+
+.project-card__title-url {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .project-card__media {
   position: relative;
   height: 240px;
@@ -462,6 +494,14 @@ body {
 
   .project-card__title {
     font-size: 1.0625rem;
+  }
+
+  .project-card__title-main {
+    font-size: 0.9375rem;
+  }
+
+  .project-card__title-url {
+    font-size: 0.8125rem;
   }
 }
 

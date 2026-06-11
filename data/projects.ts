@@ -2,11 +2,18 @@ export interface ProjectItem {
   title: string;
   image: string;
   tags: string[];
+  link?: string;
+  titleMain?: string;
+  titleUrl?: string;
 }
 
 export const projectItems: ProjectItem[] = [
   {
-    title: "Vibe Coding：SEO内容生成智能体 Web App Version1",
+    title:
+      "Vibe Coding：SEO内容生成智能体 Web App  https://seo-ai-agent-pink.vercel.app/",
+    titleMain: "Vibe Coding：SEO内容生成智能体 Web App ",
+    titleUrl: "https://seo-ai-agent-pink.vercel.app/",
+    link: "https://seo-ai-agent-pink.vercel.app/",
     image: "/images/projects/seo-agent-webapp-v1.png",
     tags: ["AI Product", "Web App", "Vibe Coding", "DeepSeek API"],
   },
