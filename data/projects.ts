@@ -6,7 +6,7 @@ export interface ProjectItem {
 
 export const projectItems: ProjectItem[] = [
   {
-    title: "SEO内容生成智能体 Web App Version1",
+    title: "Vibe Coding：SEO内容生成智能体 Web App Version1",
     image: "/images/projects/seo-agent-webapp-v1.png",
     tags: ["AI Product", "Web App", "Vibe Coding", "DeepSeek API"],
   },
