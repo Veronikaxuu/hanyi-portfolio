@@ -133,9 +133,18 @@ body {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 2rem;
+  gap: 1.25rem;
   width: fit-content;
   max-width: 100%;
+  overflow: visible;
+}
+
+.contact-item {
+  position: relative;
+  overflow: visible;
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
 }
 
 .contact-icon-btn {
@@ -147,14 +156,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 3.5rem;
-  width: 3.5rem;
-  height: 3.5rem;
-  min-width: 3.5rem;
-  min-height: 3.5rem;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  min-height: 50px;
   padding: 0;
   margin: 0;
-  border-radius: 24px;
+  border-radius: 18px;
   background: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.78) 0%,
@@ -167,11 +176,11 @@ body {
   outline: 1px solid rgba(255, 255, 255, 0.35);
   outline-offset: -1px;
   box-shadow:
-    0 18px 45px rgba(80, 120, 150, 0.18),
-    0 18px 45px rgba(31, 45, 61, 0.16),
-    0 8px 18px rgba(120, 180, 200, 0.1),
+    0 14px 36px rgba(80, 120, 150, 0.16),
+    0 14px 36px rgba(31, 45, 61, 0.14),
+    0 6px 14px rgba(120, 180, 200, 0.09),
     inset 0 1px 1px rgba(255, 255, 255, 0.95),
-    inset 0 -10px 22px rgba(150, 190, 210, 0.16),
+    inset 0 -8px 18px rgba(150, 190, 210, 0.14),
     inset 0 0 0 1px rgba(255, 255, 255, 0.55);
   cursor: pointer;
   transition: all 300ms ease-out;
@@ -180,9 +189,9 @@ body {
 .contact-icon-btn::before {
   content: "";
   position: absolute;
-  top: 6px;
-  left: 8px;
-  right: 8px;
+  top: 5px;
+  left: 6px;
+  right: 6px;
   height: 35%;
   border-radius: inherit;
   background: linear-gradient(
@@ -212,7 +221,7 @@ body {
 .contact-icon-btn__icon {
   position: relative;
   z-index: 2;
-  font-size: 28px;
+  font-size: 20px;
   line-height: 1;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
 }
@@ -245,17 +254,87 @@ body {
     inset 0 0 0 1px rgba(255, 255, 255, 0.5);
 }
 
+.contact-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  z-index: 30;
+  width: max-content;
+  max-width: none;
+  transform: translateX(-50%) translateY(8px) scale(0.96);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(
+    135deg,
+    rgba(76, 132, 148, 0.92),
+    rgba(54, 105, 122, 0.88)
+  );
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.97);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  box-shadow: 0 16px 36px rgba(31, 58, 70, 0.18);
+  transition:
+    opacity 220ms ease-out,
+    visibility 220ms ease-out,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-tooltip__arrow {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%) translateY(-50%) rotate(45deg);
+  background: rgba(62, 112, 128, 0.92);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (hover: hover) {
+  .contact-item:hover .contact-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+.contact-icon-btn:focus-visible ~ .contact-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
 @media (min-width: 768px) {
   .hero-contact-icons {
-    gap: 2.5rem;
+    gap: 1.75rem;
+  }
+
+  .contact-item {
+    width: 58px;
+    height: 58px;
   }
 
   .contact-icon-btn {
-    flex: 0 0 68px;
-    width: 68px;
-    height: 68px;
-    min-width: 68px;
-    min-height: 68px;
+    flex: none;
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    min-height: 58px;
+  }
+
+  .contact-icon-btn__icon {
+    font-size: 22px;
   }
 }
 

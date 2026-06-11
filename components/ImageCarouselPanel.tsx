@@ -6,14 +6,14 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const SLIDES = [
   {
-    src: "/images/ai-nlp.jpg",
-    alt: "AI and NLP",
-    labelLines: ["AI & NLP", "Enthusiast"],
-  },
-  {
     src: "/images/language.jpg",
     alt: "Foreign language learning",
     labelLines: ["Foreign Language", "Learner"],
+  },
+  {
+    src: "/images/ai-nlp.jpg",
+    alt: "AI and NLP",
+    labelLines: ["AI & NLP", "Enthusiast"],
   },
   {
     src: "/images/social-media.jpg",

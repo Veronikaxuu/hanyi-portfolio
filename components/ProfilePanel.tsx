@@ -4,10 +4,26 @@ import { ArrowDown, FolderOpen, Share2 } from "lucide-react";
 import { scrollToSection } from "@/lib/lenis-instance";
 
 const contactIcons = [
-  { icon: "📱", label: "Phone" },
-  { icon: "🌍", label: "WeChat" },
-  { icon: "📮", label: "Email" },
-  { icon: "🍠", label: "RedNote" },
+  {
+    icon: "📱",
+    label: "Phone",
+    value: "(+86)15657062628",
+  },
+  {
+    icon: "🌍",
+    label: "WeChat",
+    value: "Hanyixu0110",
+  },
+  {
+    icon: "📮",
+    label: "Email",
+    value: "3543960793@qq.com",
+  },
+  {
+    icon: "🍠",
+    label: "RedNote",
+    value: "1156840627",
+  },
 ];
 
 export default function ProfilePanel() {
@@ -38,18 +54,26 @@ export default function ProfilePanel() {
         </div>
 
         <div className="hero-contact-icons mt-8 md:mt-10">
-          {contactIcons.map(({ icon, label }) => (
-            <button
+          {contactIcons.map(({ icon, label, value }) => (
+            <div
               key={label}
-              type="button"
-              className="contact-icon-btn"
-              aria-label={label}
-              title={label}
+              className="contact-item group relative shrink-0 overflow-visible"
             >
-              <span className="contact-icon-btn__icon" aria-hidden="true">
-                {icon}
-              </span>
-            </button>
+              <button
+                type="button"
+                className="contact-icon-btn"
+                aria-label={label}
+              >
+                <span className="contact-icon-btn__icon" aria-hidden="true">
+                  {icon}
+                </span>
+              </button>
+
+              <div className="contact-tooltip" role="tooltip" aria-hidden="true">
+                {value}
+                <span className="contact-tooltip__arrow" aria-hidden="true" />
+              </div>
+            </div>
           ))}
         </div>
 
