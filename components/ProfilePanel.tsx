@@ -26,7 +26,11 @@ const contactIcons = [
   },
 ];
 
-export default function ProfilePanel() {
+interface ProfilePanelProps {
+  onExploreProjects?: () => void;
+}
+
+export default function ProfilePanel({ onExploreProjects }: ProfilePanelProps) {
   return (
     <div className="relative flex h-full min-h-[50vh] flex-col justify-center px-8 py-14 md:min-h-screen md:px-12 lg:px-16 xl:px-20">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-bl from-white/25 via-transparent to-[#eef4f6]/35" />
@@ -89,7 +93,7 @@ export default function ProfilePanel() {
 
           <button
             type="button"
-            onClick={() => scrollToSection("projects")}
+            onClick={() => onExploreProjects?.()}
             className="liquid-glass inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium tracking-wide text-[#243246] transition-all duration-300 hover:-translate-y-0.5 hover:border-white/80 hover:shadow-[0_24px_70px_rgba(30,45,60,0.10)]"
           >
             <FolderOpen className="h-4 w-4 text-[#2f6fed]/75" />

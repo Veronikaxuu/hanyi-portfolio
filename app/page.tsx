@@ -1,5 +1,5 @@
 import ExperienceTimeline from "@/components/ExperienceTimeline";
-import Hero from "@/components/Hero";
+import HeroStage from "@/components/HeroStage";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 
 function PlaceholderSection({
@@ -32,7 +32,7 @@ export default function Home() {
   return (
     <SmoothScrollProvider>
       <main className="relative overflow-x-hidden">
-        <Hero />
+        <HeroStage />
         <ExperienceTimeline />
         <PlaceholderSection id="projects" title="Projects" />
         <PlaceholderSection id="social" title="Social" />

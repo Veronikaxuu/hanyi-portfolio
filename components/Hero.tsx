@@ -1,7 +1,11 @@
 import ImageCarouselPanel from "./ImageCarouselPanel";
 import ProfilePanel from "./ProfilePanel";
 
-export default function Hero() {
+interface HeroProps {
+  onExploreProjects?: () => void;
+}
+
+export default function Hero({ onExploreProjects }: HeroProps) {
   return (
     <section className="relative min-h-screen w-full overflow-hidden">
       <div className="page-bg pointer-events-none absolute inset-0" />
@@ -11,7 +15,7 @@ export default function Hero() {
           <ImageCarouselPanel />
         </div>
         <div className="order-2">
-          <ProfilePanel />
+          <ProfilePanel onExploreProjects={onExploreProjects} />
         </div>
       </div>
     </section>
