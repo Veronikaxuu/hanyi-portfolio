@@ -27,6 +27,7 @@ export const projectItems: ProjectItem[] = [
   {
     title: "SEO内容生成智能体 Period 1: Axure原型图",
     image: "/images/projects/seo-agent-axure-prototype.png",
+    link: "https://veoc07.axshare.com",
     tags: ["Axure", "Prototype", "User Flow", "AI Demo"],
   },
   {
