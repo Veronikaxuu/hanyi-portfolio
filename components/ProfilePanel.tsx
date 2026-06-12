@@ -37,7 +37,7 @@ export default function ProfilePanel({ onExploreProjects }: ProfilePanelProps) {
 
       <div className="relative z-10 max-w-xl">
         <p className="mb-8 font-mono text-xs tracking-[0.35em] text-[#94a3b8] uppercase">
-          Portfolio · 2025
+          Portfolio
         </p>
 
         <h1 className="hero-title">
@@ -85,29 +85,31 @@ export default function ProfilePanel({ onExploreProjects }: ProfilePanelProps) {
           <button
             type="button"
             onClick={() => scrollToSection("experience")}
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#3b6fd4] to-[#6b9cf0] px-8 py-3.5 text-sm font-medium tracking-wide text-white shadow-[0_12px_40px_-10px_rgba(47,111,237,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_50px_-10px_rgba(47,111,237,0.34)]"
+            className="group hero-action-button inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-sm font-medium tracking-wide"
           >
-            <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+            <ArrowDown className="hero-action-button__icon h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
             探索我的经历
           </button>
 
           <button
             type="button"
             onClick={() => onExploreProjects?.()}
-            className="liquid-glass inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium tracking-wide text-[#243246] transition-all duration-300 hover:-translate-y-0.5 hover:border-white/80 hover:shadow-[0_24px_70px_rgba(30,45,60,0.10)]"
+            className="hero-action-button inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium tracking-wide"
           >
-            <FolderOpen className="h-4 w-4 text-[#2f6fed]/75" />
+            <FolderOpen className="hero-action-button__icon h-4 w-4" />
             探索我的项目
           </button>
 
-          <button
-            type="button"
-            onClick={() => scrollToSection("social")}
-            className="liquid-glass inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium tracking-wide text-[#243246] transition-all duration-300 hover:-translate-y-0.5 hover:border-white/80 hover:shadow-[0_24px_70px_rgba(30,45,60,0.10)]"
+          <a
+            href="https://xhslink.com/m/4GYYXa1Plqk"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="我在小红书收获了13.6K次赞与收藏，来看看我的主页"
+            className="hero-action-button inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium tracking-wide no-underline"
           >
-            <Share2 className="h-4 w-4 text-[#64748b]/90" />
+            <Share2 className="hero-action-button__icon h-4 w-4" />
             探索我的社媒
-          </button>
+          </a>
         </div>
       </div>
     </div>
