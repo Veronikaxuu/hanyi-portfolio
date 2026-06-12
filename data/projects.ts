@@ -3,6 +3,7 @@ export interface ProjectItem {
   image: string;
   tags: string[];
   link?: string;
+  pdf?: string;
   titleMain?: string;
   titleUrl?: string;
 }
@@ -20,6 +21,7 @@ export const projectItems: ProjectItem[] = [
   {
     title: "SEO内容生成智能体 PRD文档",
     image: "/images/projects/seo-agent-prd.png",
+    pdf: "/pdfs/projects/seo-agent-prd.pdf",
     tags: ["PRD", "Product Design", "B端产品", "AI Workflow"],
   },
   {
@@ -30,11 +32,13 @@ export const projectItems: ProjectItem[] = [
   {
     title: "RNN循环神经网络：“输入法自动补全”模型的搭建，测试和微调。",
     image: "/images/projects/rnn-autocomplete-model.png",
+    pdf: "/pdfs/projects/rnn-autocomplete-model.pdf",
     tags: ["RNN", "Deep Learning", "NLP", "Model Evaluation"],
   },
   {
     title: "机器翻译的评估方式研究。",
     image: "/images/projects/machine-translation-evaluation.png",
+    pdf: "/pdfs/projects/machine-translation-evaluation.pdf",
     tags: ["Machine Translation", "NLP Evaluation", "Research", "MBR"],
   },
 ];

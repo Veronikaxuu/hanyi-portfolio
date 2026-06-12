@@ -1,14 +1,18 @@
 "use client";
 
+import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import { projectItems } from "@/data/projects";
+import { projectItems, type ProjectItem } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
+import ProjectPdfModal from "./ProjectPdfModal";
 
 interface ProjectsPanelProps {
   onBack: () => void;
 }
 
 export default function ProjectsPanel({ onBack }: ProjectsPanelProps) {
+  const [selectedPdf, setSelectedPdf] = useState<ProjectItem | null>(null);
+
   return (
     <section className="relative min-h-screen w-full overflow-y-auto overflow-x-hidden">
       <div className="page-bg pointer-events-none fixed inset-0" />
@@ -25,10 +29,21 @@ export default function ProjectsPanel({ onBack }: ProjectsPanelProps) {
 
         <div className="project-cards-grid mt-8 md:mt-10">
           {projectItems.map((item) => (
-            <ProjectCard key={item.title} item={item} />
+            <ProjectCard
+              key={item.title}
+              item={item}
+              onPdfSelect={setSelectedPdf}
+            />
           ))}
         </div>
       </div>
+
+      {selectedPdf && (
+        <ProjectPdfModal
+          item={selectedPdf}
+          onClose={() => setSelectedPdf(null)}
+        />
+      )}
     </section>
   );
 }

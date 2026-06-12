@@ -3,6 +3,7 @@ import type { ProjectItem } from "@/data/projects";
 
 interface ProjectCardProps {
   item: ProjectItem;
+  onPdfSelect?: (item: ProjectItem) => void;
 }
 
 function ProjectCardContent({ item }: ProjectCardProps) {
@@ -17,6 +18,11 @@ function ProjectCardContent({ item }: ProjectCardProps) {
           className="object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
         <div className="project-card__media-overlay" aria-hidden />
+        {item.pdf && (
+          <span className="project-card__pdf-hint" aria-hidden>
+            Preview PDF
+          </span>
+        )}
       </div>
 
       <div className="project-card__body">
@@ -51,7 +57,7 @@ function ProjectCardContent({ item }: ProjectCardProps) {
   );
 }
 
-export default function ProjectCard({ item }: ProjectCardProps) {
+export default function ProjectCard({ item, onPdfSelect }: ProjectCardProps) {
   if (item.link) {
     return (
       <a
@@ -63,6 +69,19 @@ export default function ProjectCard({ item }: ProjectCardProps) {
       >
         <ProjectCardContent item={item} />
       </a>
+    );
+  }
+
+  if (item.pdf) {
+    return (
+      <button
+        type="button"
+        onClick={() => onPdfSelect?.(item)}
+        aria-label={`Preview PDF: ${item.title}`}
+        className="project-card project-card--pdf group"
+      >
+        <ProjectCardContent item={item} />
+      </button>
     );
   }
 
